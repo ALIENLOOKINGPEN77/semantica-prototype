@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.semantic-index/
+*.local
+.env
+.env.*
+*.log

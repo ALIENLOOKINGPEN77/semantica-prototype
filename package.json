@@ -1,0 +1,49 @@
+{
+  "name": "semantic-highlight",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "electron/main.js",
+  "scripts": {
+    "dev": "concurrently -n vite,electron \"vite --port 5173 --strictPort\" \"wait-on http://localhost:5173 && electron .\"",
+    "dev:vite": "vite",
+    "build": "vite build && electron-builder"
+  },
+  "dependencies": {
+    "@xenova/transformers": "^2",
+    "chokidar": "^3.6.0",
+    "d3-hierarchy": "^3.1.2",
+    "d3-selection": "^3.0.0",
+    "d3-shape": "^3.2.0",
+    "highlight.js": "^11.11.1",
+    "ignore": "^5.3.2",
+    "onnxruntime-node": "^1.17.3",
+    "openai": "^4.104.0",
+    "tree-sitter-javascript": "^0.25.0",
+    "tree-sitter-python": "^0.25.0",
+    "tree-sitter-typescript": "^0.23.2",
+    "web-tree-sitter": "^0.26.9"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "electron": "^30.0.0",
+    "electron-builder": "^24.13.3",
+    "vite": "^5",
+    "wait-on": "^7.2.0"
+  },
+  "build": {
+    "appId": "com.semantic.highlight",
+    "productName": "Semantic Highlight",
+    "files": [
+      "dist/**",
+      "electron/**",
+      "public/**"
+    ],
+    "extraResources": [
+      {
+        "from": "public/",
+        "to": "public/"
+      }
+    ]
+  }
+}

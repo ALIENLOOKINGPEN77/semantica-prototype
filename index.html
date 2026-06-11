@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Semantic Highlight</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <div id="app">
+    <h1>Semantic Highlight</h1>
+
+    <div class="tab-bar">
+      <button class="tab-btn active" data-tab="prose">Prose</button>
+      <button class="tab-btn" data-tab="codebase">Codebase</button>
+    </div>
+
+    <!-- ── Prose Tab ── -->
+    <div id="tab-prose" class="tab-panel active">
+      <section class="panel">
+        <textarea
+          id="text-input"
+          placeholder="Paste your text here…"
+          rows="8"
+          spellcheck="false"
+        ></textarea>
+        <div class="row">
+          <button id="file-btn" type="button">Load .txt file</button>
+          <input type="file" id="file-input" accept=".txt" style="display:none" />
+          <span class="label-inline">Splitter:</span>
+          <label class="radio-label">
+            <input type="radio" name="splitter" value="segmenter" checked />
+            Intl.Segmenter
+          </label>
+          <label class="radio-label">
+            <input type="radio" name="splitter" value="regex" />
+            Regex
+          </label>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="field-row">
+          <label for="query">Query</label>
+          <input id="query" type="text" placeholder="e.g. webapp development" />
+        </div>
+        <div class="field-row">
+          <label for="negatives">Exclude <small>(comma-separated)</small></label>
+          <input id="negatives" type="text" placeholder="e.g. internet, computers" />
+        </div>
+        <div class="row">
+          <span class="label-inline">Normalize:</span>
+          <label class="radio-label">
+            <input type="radio" name="norm" value="minmax" checked />
+            min-max
+          </label>
+          <label class="radio-label">
+            <input type="radio" name="norm" value="zscore" />
+            z-score
+          </label>
+          <label class="radio-label cross-label">
+            <input type="checkbox" id="cross-encoder" />
+            Cross-encoder rerank <small>(slower, sharper)</small>
+          </label>
+        </div>
+        <div class="row">
+          <button id="process-btn" type="button" disabled>Process</button>
+          <span id="status" class="status">
+            <span id="spinner" class="spinner"></span>
+            <span id="status-text"></span>
+          </span>
+        </div>
+      </section>
+
+      <section class="panel threshold-panel">
+        <label>
+          Threshold
+          <input type="range" id="threshold" min="0" max="1" step="0.01" value="0.3" />
+        </label>
+        <span id="threshold-val" class="threshold-num">0.30</span>
+      </section>
+
+      <section id="output" class="output"></section>
+    </div>
+
+    <!-- ── Codebase Tab ── -->
+    <div id="tab-codebase" class="tab-panel">
+      <section class="panel codebase-toolbar">
+        <div class="row">
+          <button id="open-project-btn" type="button">Open Project</button>
+          <button id="codebase-reindex-btn" type="button" style="background:#6b7280">Re-index</button>
+          <button id="codebase-collapse-btn" type="button" style="background:#9ca3af" disabled>Collapse All</button>
+          <button id="codebase-expand-btn"   type="button" style="background:#9ca3af" disabled>Expand All</button>
+          <span id="codebase-project-path" style="font-size:0.78rem;color:#6b7280;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:260px"></span>
+        </div>
+        <div class="field-row" style="margin-top:0.625rem">
+          <label for="codebase-query">Query</label>
+          <input id="codebase-query" type="text" placeholder="e.g. function that handles authentication" />
+          <button id="codebase-search-btn" type="button" disabled>Search</button>
+        </div>
+        <div class="row">
+          <span id="codebase-status" class="status">
+            <span id="codebase-spinner" class="spinner"></span>
+            <span id="codebase-status-text"></span>
+          </span>
+        </div>
+      </section>
+
+      <section class="panel threshold-panel">
+        <label>
+          Threshold
+          <input type="range" id="codebase-threshold" min="0" max="1" step="0.01" value="0.3" />
+        </label>
+        <span id="codebase-threshold-val" class="threshold-num">0.30</span>
+      </section>
+
+      <div id="codebase-tree" class="codebase-tree"></div>
+
+      <!-- Sliding sidebar -->
+      <div id="codebase-sidebar" class="codebase-sidebar">
+        <div class="sidebar-header">
+          <span id="codebase-sidebar-filename" class="sidebar-filename"></span>
+          <button id="codebase-sidebar-close" class="sidebar-close" type="button">✕</button>
+        </div>
+        <div id="codebase-detail" class="codebase-detail code-output"></div>
+      </div>
+      <div id="codebase-overlay" class="codebase-overlay"></div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+  <script type="module" src="/src/tabs.js"></script>
+</body>
+</html>
